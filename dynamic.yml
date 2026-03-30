@@ -1,6 +1,6 @@
+# dynamic.yml — middleware only, no services or routers
 http:
   middlewares:
-
     rate-limit:
       rateLimit:
         average: 20
@@ -12,18 +12,4 @@ http:
     ip-allowlist:
       ipAllowList:
         sourceRange:
-          - "0.0.0.0/0"    # open for now; restrict to known IPs in prod
-
-  routers:
-    fastapi:
-      entryPoints: ["web"]
-      # Proxies the full FastAPI app (main.py: /health, /auth, /users, plus /docs, /openapi.json, etc.)
-      rule: "PathPrefix(`/`)"
-      middlewares: ["rate-limit", "ip-allowlist"]
-      service: fastapi-svc
-
-  services:
-    fastapi-svc:
-      loadBalancer:
-        servers:
-          - url: "http://mark36-app:8000"
+          - "0.0.0.0/0"

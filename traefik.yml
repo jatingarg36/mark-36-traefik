@@ -3,13 +3,18 @@ entryPoints:
     address: ":80"
 
 providers:
+  docker:
+    endpoint: "unix:///var/run/docker.sock"
+    watch: true
+    exposedByDefault: false
+    useBindPortIP: false
   file:
     filename: /etc/traefik/dynamic.yml
     watch: true
 
 api:
   dashboard: true
-  insecure: true       # remove in prod, use TLS instead
+  insecure: true
 
 accessLog:
   filePath: "/dev/stdout"
